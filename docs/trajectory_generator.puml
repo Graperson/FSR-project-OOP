@@ -1,44 +1,40 @@
+
 @startuml
+
 package domain {
-    class ForceGeneratorConfig <<dataclass>> {
-        contact_force: float
-        load_form: str
-        steps: int
+
+    class TrajectoryGeneratorConfig <<dataclass>> {
+        trajectory_type: str
+        rest_position: float
+        target_position: float
+        preload_position: Optional[float]
         t_rise: float
+        t_pre_hold: float
+        t_transition: float
+        t_hold: float
+        t_fall: float
         cycles: int
         delay: float
+        + validate(): None
     }
-    class ForceGenerator {
-        + validate_config(config: ForceGeneratorConfig): bool
-        + generate_force(config: ForceGeneratorConfig): Force
-        + send_force_msg(force: Force)
-    }
-    class Force {
-        value: float
-    }
-    interface ConfigValidation {
-        + validate_config(config: ForceGeneratorConfig): bool
-    }
-    interface ForceMSG {
-        + send_force_msg(force: Force)
-    }
-    interface ForceFromConfig {
-        + generate_force(config: ForceGeneratorConfig): Force
+
+    class TrajectoryGenerator {
+        + generate_trajectory(config: TrajectoryGeneratorConfig): list[tuple[float, float]]
     }
 }
+
 package ros {
-    class ForceGeneratorNode {
-        force_generator: ForceGenerator
-        config: ForceGeneratorConfig
+
+    class TrajectoryGeneratorNode {
+        generator: TrajectoryGenerator
+        config: TrajectoryGeneratorConfig
+        + start_experiment(): None
+        + send_trajectory(trajectory: list[tuple[float, float]]): None
     }
 }
-ForceGeneratorConfig <.. ForceGenerator
-ForceGenerator <.. Force
-ForceMSG <-- Force
-ForceGenerator ..|> ConfigValidation
-ForceGenerator ..|> ForceFromConfig
-ForceGenerator ..|> ForceMSG
 
-
+TrajectoryGenerator ..> TrajectoryGeneratorConfig
+TrajectoryGeneratorNode --> TrajectoryGenerator
+TrajectoryGeneratorNode --> TrajectoryGeneratorConfig
 
 @enduml
