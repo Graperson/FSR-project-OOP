@@ -1,7 +1,7 @@
 
 @startuml
 
-[force_generator]
+[trajectory_generator]
 [motor_controller]
 [stand_model]
 [true_force_sensor]
@@ -10,8 +10,8 @@
 [bag_recorder]
 [experiment_analysis]
 
-[force_generator] --> [motor_controller] : "/motor_command"
-[force_generator] --> [bag_recorder] : "/motor_command"
+[trajectory_generator] --> [motor_controller] : "/motor_command"
+[trajectory_generator] --> [bag_recorder] : "/motor_command"
 
 [motor_controller] --> [stand_model] : Управляющее воздействие
 [stand_model] --> [motor_controller] : Положение звена
@@ -29,7 +29,7 @@
 
 [bag_recorder] --> [experiment_analysis] : Экспериментальные записи
 
-note top of force_generator
+note top of trajectory_generator
     Формирует сценарий нагружения;
     Публикует команды для привода
     и машины записи
