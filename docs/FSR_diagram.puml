@@ -1,0 +1,71 @@
+
+@startuml
+
+[trajectory_generator]
+[motor_controller]
+[stand_model]
+[true_force_sensor]
+[FSR_raw]
+[calibration]
+[bag_recorder]
+[experiment_analysis]
+
+[trajectory_generator] --> [motor_controller] : "/motor_command"
+[trajectory_generator] --> [bag_recorder] : "/motor_command"
+
+[motor_controller] --> [stand_model] : Управляющее воздействие
+[stand_model] --> [motor_controller] : Положение звена
+[motor_controller] --> [bag_recorder] : "/motor_position"
+
+[stand_model] --> [true_force_sensor] : Контактная сила
+[stand_model] --> [FSR_raw] : Сопротивление FSR
+
+[true_force_sensor] --> [bag_recorder] : "/true_force_data"
+
+[FSR_raw] --> [bag_recorder] : "/FSR_raw_data"
+[FSR_raw] --> [calibration] : "/FSR_raw_data"
+
+[calibration] --> [bag_recorder] : "/FSR_calibrated_data"
+
+[bag_recorder] --> [experiment_analysis] : Экспериментальные записи
+
+note top of trajectory_generator
+    Формирует сценарий нагружения;
+    Публикует команды для привода
+    и машины записи
+end note
+
+note top of stand_model
+    Моделирует механику стенда,
+    контактное взаимодействие
+    и электрический отклик FSR
+    с учётом предыстории нагружения
+end note
+
+note top of FSR_raw
+    Получает сырые данные с FSR-сенсора;
+    Публикует их для калибровки
+    и машины записи
+end note
+
+note top of calibration
+    Получает сырые данные с FSR-сенсора;
+    Восстанавливает контактное усилие;
+    Публикует оценку силы
+end note
+
+note bottom of bag_recorder
+    Собирает команды, положение привода,
+    опорную силу, сопротивление FSR
+    и восстановленную силу;
+    Сохраняет временные метки
+end note
+
+note bottom of experiment_analysis
+    Идентифицирует параметры калибровок;
+    Сравнивает B0, B1, B2-ref и B2
+    на общих независимых записях;
+    Рассчитывает ошибки восстановления силы
+end note
+
+@enduml
