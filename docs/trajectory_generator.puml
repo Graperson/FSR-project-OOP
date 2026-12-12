@@ -1,13 +1,10 @@
-
 @startuml
-
 package domain {
-
-    class TrajectoryGeneratorConfig <<dataclass>> {
+    class TrajectoryGeneratorConfig <<frozen dataclass>> {
         trajectory_type: str
         rest_position: float
         target_position: float
-        preload_position: Optional[float]
+        preload_position: float | None
         t_rise: float
         t_pre_hold: float
         t_transition: float
@@ -16,25 +13,32 @@ package domain {
         cycles: int
         delay: float
         + validate(): None
+        + __post_init__(): None
     }
-
     class TrajectoryGenerator {
         + generate_trajectory(config: TrajectoryGeneratorConfig): list[tuple[float, float]]
+        + position_at(trajectory: list[tuple[float, float]], time_s: float): float
     }
 }
-
 package ros {
-
+    class Node <<rclpy>>
     class TrajectoryGeneratorNode {
-        generator: TrajectoryGenerator
         config: TrajectoryGeneratorConfig
-        + start_experiment(): None
+        generator: TrajectoryGenerator
+        joint_name: str
+        publisher
+        service
+        - _sent: bool
+        + start_experiment(request, response): Trigger.Response
         + send_trajectory(trajectory: list[tuple[float, float]]): None
     }
 }
-
 TrajectoryGenerator ..> TrajectoryGeneratorConfig
-TrajectoryGeneratorNode --> TrajectoryGenerator
-TrajectoryGeneratorNode --> TrajectoryGeneratorConfig
-
+Node <|-- TrajectoryGeneratorNode
+TrajectoryGeneratorNode *-- TrajectoryGenerator
+TrajectoryGeneratorNode *-- TrajectoryGeneratorConfig
+note right of TrajectoryGeneratorNode
+    Calls module-level function
+    build_trajectory_message(trajectory, joint_name)
+end note
 @enduml
