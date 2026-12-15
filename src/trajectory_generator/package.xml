@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>Piecewise-linear loading trajectories for the FSR stand</description>
   <maintainer email="litvinonikita4004@gmail.com">ubuntu</maintainer>
-  <license>TODO: License declaration</license>
+  <license>Apache 2.0</license>
 
   <exec_depend>rclpy</exec_depend>
   <exec_depend>rcl_interfaces</exec_depend>

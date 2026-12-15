@@ -19,7 +19,7 @@ setup(
     maintainer='ubuntu',
     maintainer_email='litvinonikita4004@gmail.com',
     description='Piecewise-linear loading trajectories for the FSR stand',
-    license='TODO: License declaration',
+    license='Apache 2.0',
     extras_require={
         'test': ['pytest'],
     },

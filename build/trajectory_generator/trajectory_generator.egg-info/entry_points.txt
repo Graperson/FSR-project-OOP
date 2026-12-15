@@ -1,2 +1,0 @@
-[console_scripts]
-trajectory_generator_node = trajectory_generator.ros.trajectory_generator_node:main

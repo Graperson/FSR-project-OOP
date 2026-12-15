@@ -17,8 +17,7 @@ No feedback from force measurements is used.
 
 ## Build and tests
 
-Merge `src/trajectory_generator/` into the repository of the same name, retaining
-its existing `docker/` directory. From the repository root, using the existing
+From the repository root, using the existing
 Compose service `course`:
 
 ```bash
@@ -118,8 +117,4 @@ Use three terminals in the same container. In each, run
 
 ## Verification status
 
-The 60 domain cases were run in plain Python. ROS 2 Jazzy, ament linters,
-`colcon`, and Docker are unavailable in the preparation environment. Therefore
-ROS communication tests, ROS build and controller/MuJoCo integration remain
-unverified. The project maintainer and license placeholders are retained from
-its original metadata; select them before release.
+The 60 domain cases were run in ROS2-environment.
